@@ -1,0 +1,309 @@
+:root {
+  --med-bg-overlay: radial-gradient(
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.9)
+  );
+  --main-flex-direction: column;
+  --menu-direction: row;
+  --menuitem-container-height: fit-content;
+  --menuitem-container-width: calc(min(40rem, calc(100vmin - 3rem)));
+  --menuitem-container-padding: 0;
+  --menuitem-container-bg: white;
+  --menuitem-container-text: black;
+  --menuitem-container-box-shadow: 1px 1px 4px 1px rgba(0, 0, 0, 0.706);
+  --selected-color: black;
+  --menu-selected-box-shadow: inset 0 -0.3rem 0 0 var(--selected-color);
+  --menu-selected-bg: rgba(0, 0, 0, 0.166);
+  --degree-color: rgba(0, 0, 0, 0.702);
+  --intro-container-bg: rgba(255, 255, 255, 1);
+  --intro-container-text: black;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --med-bg-overlay: radial-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.8));
+    --menuitem-container-bg: rgba(0, 0, 0, 0.455);
+    --menuitem-container-text: white;
+    --menuitem-container-box-shadow: 1px 1px 4px 1px rgb(0, 0, 0);
+    --selected-color: white;
+    --menu-selected-bg: rgba(254, 254, 254, 0.199);
+    --intro-container-bg: rgba(0, 0, 0, 0.518);
+    --degree-color: rgba(255, 255, 255, 0.702);
+
+    --intro-container-text: white;
+  }
+  body {
+    color: white;
+  }
+}
+
+@media screen and (min-aspect-ratio: 1/1) {
+  :root {
+    --main-flex-direction: row-reverse;
+    --menu-direction: column;
+    --menuitem-container-height: calc(min(20rem, calc(100vmin - 3rem)));
+    --menuitem-container-width: fit-content;
+    --menuitem-container-padding: 0;
+    --menu-selected-box-shadow: inset 0.3rem 0 0 0 var(--selected-color);
+  }
+}
+
+body {
+  margin: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+}
+
+.med-bg {
+  width: 100%;
+  height: 100%;
+  background-image: var(--med-bg-overlay), url(photos/bg.jpg);
+}
+
+#main {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: var(--main-flex-direction);
+}
+
+.menu {
+  flex-grow: 0;
+  /* background-color: pink; */
+  padding: 1.5rem;
+}
+.menubar {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* flex-direction: var(--menu-direction); */
+}
+.menuitem-container {
+  position: relative;
+  display: flex;
+  flex-direction: var(--menu-direction);
+  /* background-color: rgba(255, 255, 255, 0.669); */
+  border-radius: 1rem;
+  box-shadow: var(--menuitem-container-box-shadow);
+  width: var(--menuitem-container-width);
+  height: var(--menuitem-container-height);
+  justify-content: space-evenly;
+  padding: var(--menuitem-container-padding);
+  background-color: var(--menuitem-container-bg);
+  color: var(--menuitem-container-text);
+}
+.menuitem-container span {
+  font-size: 2rem;
+  width: 5rem;
+  height: 5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.menuitem-container span.selected {
+  box-shadow: var(--menu-selected-box-shadow);
+  background-color: var(--menu-selected-bg);
+}
+.content {
+  flex-grow: 1;
+  /* background-color: antiquewhite; */
+
+  overflow: auto;
+}
+
+.content > div {
+  display: none;
+}
+
+.content > div.selected {
+  display: flex;
+}
+
+.landing {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 2rem;
+}
+.cover-photo {
+  padding: 1rem;
+  width: min(40rem, calc(100vmin - 6rem));
+  box-shadow: 2px 2px 4px 0 rgba(0, 0, 0, 0.7);
+  border-radius: 0.25rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+}
+.cover-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}
+
+.name {
+  display: flex;
+  justify-content: center;
+}
+.name span {
+  font-size: 7vmin;
+  font-weight: bold;
+  color: #efbf04;
+  text-shadow: 1px 1px 2px black;
+}
+.degree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 4vmin;
+  color: var(--degree-color);
+  gap: 0.5rem;
+  font-weight: bold;
+}
+.mbbs {
+  background-color: rgb(34, 16, 152);
+  color: #ffce08;
+  font-weight: bold;
+  padding: 0.2rem 0.3rem;
+  margin: 0.25rem;
+  border-radius: 0.2rem;
+  box-shadow: 0.2rem 0.2rem 0 #dbb10b;
+}
+.year {
+  font-family: monospace;
+  color: rgba(0, 0, 0, 0.693);
+  background-color: lightgray;
+  font-size: 3vmin;
+  padding: 0.5vmin;
+}
+.bmch-logo {
+  height: 6vmin;
+  width: auto;
+}
+.college {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-style: italic;
+}
+
+.intro-container {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.2rem;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  border-radius: 0.25rem;
+  width: calc(min(25rem, 100vmin));
+  background-color: var(--intro-container-bg);
+  color: var(--intro-container-text);
+}
+.intro-container img {
+  width: 8rem;
+  height: 8rem;
+  padding: 0.3rem;
+  box-shadow: 1px 1px 4px rgb(24, 6, 105);
+  background-color: #efbf04;
+  border-radius: 0.25rem;
+}
+.intro {
+  font-size: 1.2rem;
+  font-style: italic;
+}
+.god {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #efbf04;
+  text-shadow: 1px 1px 1px black;
+}
+.self-delusion {
+  background-color: rgba(243, 29, 29, 0.371);
+}
+.worker {
+  background-color: rgba(0, 128, 0, 0.31);
+}
+
+.personal-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.map {
+  padding: 1rem;
+  background-color: var(--menuitem-container-bg);
+  border-radius: 0.25rem;
+  box-shadow: var(--menuitem-container-box-shadow);
+}
+
+h1 {
+  color: goldenrod;
+}
+
+.experiance {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.education {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 2rem;
+  gap: 2rem;
+}
+
+.education .grid {
+  display: grid;
+  grid-template-columns: auto auto;
+  /* width: 100%; */
+  gap: 0;
+}
+
+.education .grid .dot {
+  width: 1.6rem;
+  height: 1.6rem;
+  background-color: #efbf04;
+  border-radius: 50%;
+  /* box-shadow: 1px 1px 2px black; */
+}
+.education .grid .landmark {
+  padding-left: 0.5rem;
+  font-size: 1.2rem;
+  border-bottom: 0.2rem solid #efbf04;
+}
+
+.education .grid .line {
+  margin-left: 0.6rem;
+  width: 0.4rem;
+  height: 100%;
+  min-height: 2rem;
+  background-color: #efbf04;
+}
+
+.education .grid .line-text {
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0;
+  font-size: 1.2rem;
+}
+
+.beliefs {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
